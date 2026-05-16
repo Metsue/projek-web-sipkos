@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    color: #111827;
+    background-color: #F5F7FA;
+  }
+
+  html {
+    font-family: 'Inter', 'Poppins', system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background: #F5F7FA;
+    color: #111827;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-2xl bg-primary-500 px-5 py-3 text-sm font-semibold text-white shadow-sm transition duration-200 ease-out hover:bg-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-300;
+  }
+
+  .card-surface {
+    @apply rounded-[28px] border border-gray-200 bg-white/95 p-6 shadow-soft;
+  }
+
+  .glass-card {
+    @apply rounded-[28px] bg-white/75 backdrop-blur-xl border border-gray-200/80 p-6 shadow-soft;
+  }
+}
