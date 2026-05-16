@@ -15,7 +15,7 @@
 
     <div class="grid gap-6 xl:grid-cols-4">
         <div class="card-surface">
-            <p class="text-sm text-slate-500">Total Kos</p>
+            <p class="text-sm text-slate-500">Total Kost</p>
             <p class="mt-4 text-3xl font-semibold text-slate-900">{{ $totalKos }}</p>
         </div>
         <div class="card-surface">
