@@ -12,18 +12,18 @@ class Booking extends Model
     protected $fillable = [
         'user_id',
         'kos_id',
-        'tenant_name',
-        'room_number',
-        'start_date',
-        'duration_months',
-        'payment_method',
-        'payment_proof_path',
-        'total_price',
+        'nomor_kamar',
+        'tanggal_mulai',
+        'tanggal_akhir',
+        'harga_total',
+        'durasi',
         'status',
+        'catatan',
     ];
 
     protected $casts = [
-        'start_date' => 'date',
+        'tanggal_mulai' => 'date',
+        'tanggal_akhir' => 'date',
     ];
 
     public function kos()
@@ -34,5 +34,10 @@ class Booking extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function payment()
+    {
+        return $this->hasOne(Payment::class);
     }
 }

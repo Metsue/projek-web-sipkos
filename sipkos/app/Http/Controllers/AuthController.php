@@ -24,8 +24,38 @@ class AuthController extends Controller
         ]);
 
         if (Auth::attempt($credentials, $request->boolean('remember')) ) {
+            if (auth()->user()->role === 'admin') {
+                $request->session()->regenerate();
+                return redirect()->route('admin.dashboard');
+            }
+            
             $request->session()->regenerate();
-            return redirect()->intended(route('dashboard'));
+            return redirect()->route('home');
+        }
+
+        return back()->withErrors(['email' => 'Email atau password tidak cocok.'])->onlyInput('email');
+    }
+
+    public function adminLogin()
+    {
+        return view('auth.admin-login');
+    }
+
+    public function adminLoginPost(Request $request)
+    {
+        $credentials = $request->validate([
+            'email' => ['required', 'email'],
+            'password' => ['required'],
+        ]);
+
+        if (Auth::attempt($credentials, $request->boolean('remember')) ) {
+            if (auth()->user()->role !== 'admin') {
+                Auth::logout();
+                return back()->withErrors(['email' => 'Email ini bukan akun admin.'])->onlyInput('email');
+            }
+
+            $request->session()->regenerate();
+            return redirect()->route('admin.dashboard');
         }
 
         return back()->withErrors(['email' => 'Email atau password tidak cocok.'])->onlyInput('email');
@@ -42,17 +72,21 @@ class AuthController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', 'unique:users'],
             'password' => ['required', 'confirmed', 'min:8'],
+            'phone' => ['nullable', 'string', 'max:20'],
         ]);
 
         $user = User::create([
             'name' => $data['name'],
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
+            'phone' => $data['phone'] ?? null,
+            'role' => 'user',
+            'status' => 'active',
         ]);
 
         Auth::login($user);
 
-        return redirect()->route('dashboard');
+        return redirect()->route('home');
     }
 
     public function logout(Request $request)
@@ -63,5 +97,15 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('home');
+    }
+
+    public function adminLogout(Request $request)
+    {
+        Auth::logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('admin.login');
     }
 }

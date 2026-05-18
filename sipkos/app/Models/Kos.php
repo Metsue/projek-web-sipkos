@@ -10,23 +10,27 @@ class Kos extends Model
 {
     use HasFactory;
 
-    protected $fillable = [
-        'name',
-        'slug',
-        'address',
-        'city',
-        'description',
-        'price',
-        'gender',
-        'facilities',
-        'rules',
-        'image',
-        'rooms',
-    ];
+    protected $table = 'kos';
 
-    protected $casts = [
-        'facilities' => 'array',
-        'rules' => 'array',
+    protected $fillable = [
+        'nama_kos',
+        'slug',
+        'deskripsi',
+        'alamat',
+        'kota',
+        'provinsi',
+        'latitude',
+        'longitude',
+        'nomor_telepon',
+        'email',
+        'image',
+        'jumlah_kamar',
+        'kamar_terisi',
+        'harga_perbulan',
+        'harga_per_tahun',
+        'tipe_kos',
+        'status',
+        'rating',
     ];
 
     public static function booted()
@@ -44,5 +48,10 @@ class Kos extends Model
     public function bookings()
     {
         return $this->hasMany(Booking::class);
+    }
+
+    public function fasilitas()
+    {
+        return $this->belongsToMany(Fasilitas::class, 'kos_fasilitas');
     }
 }
